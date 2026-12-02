@@ -1,11 +1,17 @@
 import java.util.ArrayList;
 
 public class BST<T extends Comparable> {
+
     private Node<T> root;
+
     public BST() { root = null; }
+
     public Node<T> getRoot() { return root; }
+
     public Node<T> setRoot(Node<T> r) { root = r; return root; }
+
     public Boolean isEmpty() { return (root == null); }
+
     public Node<T> find(T tval) {
         Node<T> curr = root;
         while (curr != null) {
@@ -196,6 +202,40 @@ public class BST<T extends Comparable> {
     public ArrayList<T> getValuesInOrder() {
         return doGetValuesInOrder(root,new ArrayList<T>());
     }
+
+    private ArrayList<T> doGetValuesInRange(Node<T> curr, T low, T high, ArrayList<T> currA) {
+        if (curr == null) return currA;
+
+        int lowCompare = curr.getData().compareTo(low);
+
+        if (lowCompare <= 0) { return doGetValuesInRange(
+                curr.getRight(), low, high, currA);}
+
+        int highCompare = curr.getData().compareTo(high);
+
+        if (highCompare >= 0) { return doGetValuesInRange(
+                curr.getLeft(), low, high, currA); }
+
+        doGetValuesInRange(curr.getLeft(), low, high, currA);
+
+        currA.add(curr.getData());
+
+        doGetValuesInRange(curr.getRight(), low, high, currA);
+
+        return currA;
+    }
+
+    public ArrayList<T> getValuesInRange(T low, T high) {
+
+        ArrayList<T> results = new ArrayList<T>();
+
+        if (low.compareTo(high) >= 0) {
+            return results;
+        }
+
+        return doGetValuesInRange(root, low, high, results);
+    }
+
     public Integer getHeight() { return calcTreeHeight(root); }
 
 }

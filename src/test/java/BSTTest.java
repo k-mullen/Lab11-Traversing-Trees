@@ -224,4 +224,72 @@ class BSTTest {
         }
     }
 
+    @Test
+    void testValuesInRange() {
+
+        BST<Integer> tree = new BST<Integer>();
+
+        tree.insert(50);
+        tree.insert(25);
+        tree.insert(10);
+        tree.insert(15);
+        tree.insert(30);
+        tree.insert(80);
+        tree.insert(60);
+        tree.insert(70);
+        tree.insert(90);
+        tree.insert(95);
+
+        assertEquals(
+                new ArrayList<Integer>(
+                        java.util.Arrays.asList(50, 60, 70)),
+                tree.getValuesInRange(35, 75));
+
+        assertEquals(
+                new ArrayList<Integer>(
+                        java.util.Arrays.asList(60, 70)),
+                tree.getValuesInRange(50, 80));
+
+        assertEquals(
+                tree.getValuesInOrder(),
+                tree.getValuesInRange(0, 100));
+
+        assertEquals(
+                new ArrayList<Integer>(
+                        java.util.Arrays.asList(50)),
+                tree.getValuesInRange(49, 51));
+
+        assertTrue(tree.getValuesInRange(100, 200).isEmpty());
+
+        assertTrue(tree.getValuesInRange(75, 35).isEmpty());
+
+        assertTrue(tree.getValuesInRange(50, 50).isEmpty());
+    }
+
+    @Test
+    void testValuesInRangeEmptyTree() {
+
+        BST<Integer> tree = new BST<Integer>();
+
+        assertTrue(tree.getValuesInRange(10, 50).isEmpty());
+    }
+
+    @Test
+    void testPruningBelowRange() {
+
+        BST<Integer> tree = new BST<Integer>();
+
+        tree.insert(50);
+        tree.insert(25);
+        tree.insert(10);
+        tree.insert(30);
+        tree.insert(80);
+        tree.insert(60);
+        tree.insert(90);
+
+        assertEquals(
+                new ArrayList<Integer>(
+                        java.util.Arrays.asList(60, 80, 90)),
+                tree.getValuesInRange(55, 100));
+    }
 }
